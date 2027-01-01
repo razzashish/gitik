@@ -5,259 +5,266 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GITIK - Creator Design Studio</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090b17;color:white;font-family:Arial,sans-serif}
-header{padding:17px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252941}
-.logo{font-size:27px;font-weight:900;color:#a78bfa}
-.logo span{color:#38bdf8}
-nav a{color:#ddd;text-decoration:none;margin-left:17px;font-size:13px}
-.hero{text-align:center;padding:65px 15px 45px;background:radial-gradient(ellipse at top,#30205e,#090b17 70%)}
-.tag{color:#c4b5fd;border:1px solid #55418c;padding:8px 15px;border-radius:30px;font-size:12px}
-.hero h1{font-size:clamp(34px,7vw,58px);margin:25px 0 13px}
+body{font-family:Arial,sans-serif;background:#090b16;color:#fff}
+header{padding:20px;background:#111426;text-align:center;border-bottom:1px solid #292d48}
+.logo{font-size:32px;font-weight:900;letter-spacing:3px;color:#a78bfa}
+header p{color:#aaa;margin-top:6px;font-size:13px}
+.hero{text-align:center;padding:35px 15px 25px}
+.hero h1{font-size:30px;margin-bottom:12px}
 .hero h1 span{color:#a78bfa}
-.hero p{color:#a8abc1;line-height:1.7}
-.btn{border:0;background:linear-gradient(100deg,#8b5cf6,#2563eb);padding:13px 23px;color:white;border-radius:9px;font-weight:bold;cursor:pointer}
-.container{max-width:1100px;margin:auto;padding:25px 16px}
-.section-title{font-size:23px;margin-bottom:18px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tool{background:#15182a;border:1px solid #292e49;border-radius:14px;padding:20px;cursor:pointer;transition:.2s}
-.tool:hover{border-color:#a78bfa;transform:translateY(-3px)}
-.tool .emoji{font-size:30px;margin-bottom:13px}
-.tool h3{font-size:16px;margin-bottom:8px}
-.tool p{font-size:12px;color:#a6abc0;line-height:1.5}
-.panel{background:#14182a;border:1px solid #303550;border-radius:15px;padding:20px;margin-top:30px}
-.panel h2{margin-bottom:18px}
-label{display:block;color:#c9cbe0;font-size:13px;margin:13px 0 7px}
-input,select{width:100%;padding:12px;background:#090d1c;border:1px solid #343b58;border-radius:8px;color:white}
-canvas{display:block;width:100%;height:auto;background:#222;border-radius:10px;margin:17px 0}
-.preview{background:#080b17;padding:12px;border-radius:12px;margin-top:15px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.secondary{background:#292e49;border:1px solid #414867;padding:12px 18px;color:white;border-radius:8px;cursor:pointer}
-.hidden{display:none}
-footer{text-align:center;color:#898da6;padding:35px 15px;border-top:1px solid #252941;margin-top:45px;font-size:12px;line-height:2}
-@media(max-width:650px){.tools{grid-template-columns:repeat(2,1fr)}nav a{margin-left:8px;font-size:11px}.tool{padding:14px}.hero{padding-top:50px}}
+.hero p{color:#aaa;line-height:1.6;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px;max-width:850px;margin:auto}
+.tool{background:#15192c;border:1px solid #292e4d;border-radius:15px;padding:20px 12px;text-align:center;cursor:pointer;transition:.2s}
+.tool:active{transform:scale(.97)}
+.tool .emoji{font-size:30px;margin-bottom:12px}
+.tool h3{font-size:15px;margin-bottom:7px}
+.tool p{font-size:11px;color:#aaa}
+.tool:hover{border-color:#9b7bff}
+.editor{margin:15px auto;max-width:700px;background:#15192c;padding:18px;border-radius:16px;border:1px solid #292e4d;display:none}
+.editor h2{font-size:21px;margin-bottom:15px;color:#c4b5fd}
+label{display:block;font-size:13px;color:#ccc;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;background:#090d1d;border:1px solid #353b5a;border-radius:9px;color:#fff;font-size:14px}
+textarea{min-height:70px;resize:vertical}
+button{background:linear-gradient(120deg,#7c3aed,#2563eb);color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:13px}
+button:disabled{opacity:.5}
+.secondary{background:#343954}
+canvas{width:100%;max-width:600px;height:auto;background:#080b18;border-radius:10px;margin-top:15px;display:block}
+#status{color:#c4b5fd;font-size:13px;margin-top:12px;line-height:1.5}
+.preview{margin-top:12px}
+footer{text-align:center;padding:30px 15px;color:#999;background:#111426;margin-top:30px;font-size:13px;line-height:2}
+footer strong{color:#c4b5fd}
+@media(min-width:650px){.tools{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">GI<span>TIK</span></div>
- <nav><a href="#tools">Tools</a><a href="#studio">Studio</a></nav>
+<div class="logo">GITIK</div>
+<p>Creator Design Studio | Create. Animate. Grow.</p>
 </header>
 
 <section class="hero">
- <span class="tag">✦ THE CREATOR DESIGN STUDIO</span>
- <h1>Create. <span>Animate.</span><br>Grow.</h1>
- <p>Everything YouTube Creators Need in One Place.<br>
- Create professional designs and animations for free.</p>
- <br>
- <button class="btn" onclick="document.getElementById('tools').scrollIntoView()">Explore Free Tools ↓</button>
+<h1>Everything <span>Creators</span> Need</h1>
+<p>Create professional thumbnails, animated GIFs and graphics.<br>Design something amazing today!</p>
 </section>
 
-<main class="container" id="tools">
- <h2 class="section-title">Explore Creator Tools</h2>
- <div class="tools">
-  <div class="tool" onclick="openTool('thumb')"><div class="emoji">🎨</div><h3>Thumbnail Maker</h3><p>Create attractive YouTube thumbnails.</p></div>
-  <div class="tool" onclick="openTool('gif')"><div class="emoji">✨</div><h3>Text to GIF</h3><p>Turn your text into animated GIFs.</p></div>
-  <div class="tool" onclick="openTool('sub')"><div class="emoji">🔔</div><h3>Subscribe GIF</h3><p>Animated subscribe button.</p></div>
-  <div class="tool" onclick="openTool('news')"><div class="emoji">📰</div><h3>News Graphics</h3><p>Breaking news title designs.</p></div>
-  <div class="tool" onclick="openTool('intro')"><div class="emoji">🎬</div><h3>Intro Design</h3><p>Create a channel title graphic.</p></div>
-  <div class="tool" onclick="openTool('outro')"><div class="emoji">🌟</div><h3>Outro Design</h3><p>Create an ending screen graphic.</p></div>
- </div>
+<section class="tools">
+<div class="tool" onclick="openTool('thumbnail')"><div class="emoji">🖼️</div><h3>Thumbnail Maker</h3><p>Create YouTube thumbnails</p></div>
+<div class="tool" onclick="openTool('textgif')"><div class="emoji">✨</div><h3>Text to GIF</h3><p>Animated text maker</p></div>
+<div class="tool" onclick="openTool('subscribe')"><div class="emoji">🔴</div><h3>Subscribe GIF</h3><p>Animated subscribe design</p></div>
+<div class="tool" onclick="openTool('news')"><div class="emoji">📰</div><h3>News Graphics</h3><p>Create news posters</p></div>
+<div class="tool" onclick="openTool('intro')"><div class="emoji">🎬</div><h3>Intro Design</h3><p>Make intro graphics</p></div>
+<div class="tool" onclick="openTool('outro')"><div class="emoji">🚀</div><h3>Outro Design</h3><p>Make outro graphics</p></div>
+</section>
 
- <section class="panel hidden" id="studio">
-  <h2 id="toolTitle">Design Studio</h2>
-  <div id="editor">
-   <label>Your Text</label>
-   <input id="mainText" value="YOUR CHANNEL">
-   <label>Upload Background Image (optional)</label>
-   <input type="file" id="bgImage" accept="image/*">
-   <label>Text Colour</label>
-   <input type="color" id="textColor" value="#ffffff">
-   <div class="preview"><canvas id="design" width="1280" height="720"></canvas></div>
-   <div class="actions">
-    <button class="btn" onclick="drawDesign()">Update Preview</button>
-    <button class="secondary" onclick="downloadPNG()">Download PNG</button>
-   </div>
-  </div>
-  <div id="gifEditor" class="hidden">
-   <label>Animation Text</label>
-   <input id="gifText" value="SUBSCRIBE">
-   <label>Text Colour</label>
-   <input type="color" id="gifColor" value="#ffffff">
-   <div class="actions">
-    <button class="btn" onclick="makeGIF()">Create Animated GIF</button>
-   </div>
-   <p id="gifStatus" style="color:#a78bfa;margin-top:15px;font-size:13px"></p>
-   <div id="gifResult"></div>
-  </div>
- </section>
-</main>
+<section class="editor" id="editor">
+<h2 id="editorTitle">Creator Tool</h2>
+
+<div id="imageControls">
+<label>Main Heading</label>
+<input id="heading" value="YOUR AMAZING CHANNEL">
+<label>Subtitle</label>
+<input id="subtitle" value="LIKE • SHARE • SUBSCRIBE">
+<label>Background Colour</label>
+<input type="color" id="bgColor" value="#21134b">
+<label>Text Colour</label>
+<input type="color" id="textColor" value="#ffffff">
+<label>Upload Background Image (Optional)</label>
+<input type="file" id="imageUpload" accept="image/*">
+<button onclick="drawPoster()">Generate Design</button>
+<button class="secondary" onclick="downloadPNG()">Download PNG</button>
+</div>
+
+<div id="gifControls" style="display:none">
+<label>Enter Your Animated Text</label>
+<textarea id="gifText">WELCOME TO MY CHANNEL!
+LIKE • SHARE • SUBSCRIBE</textarea>
+<label>Text Colour</label>
+<input type="color" id="gifColor" value="#ffffff">
+<label>Background Colour</label>
+<input type="color" id="gifBg" value="#21134b">
+<button id="gifButton" onclick="makeGIF()">Create GIF</button>
+<button class="secondary" onclick="downloadGIF()" id="downloadGifButton" disabled>Download GIF</button>
+</div>
+
+<canvas id="canvas" width="600" height="338"></canvas>
+<div id="status">Your design preview will appear here.</div>
+</section>
 
 <footer>
- <div class="logo">GITIK</div>
-Creator Design Studio<br>
+<div class="logo">GITIK</div>
 Create • Animate • Download<br>
-<br>
-Created with ❤️ by <strong>Razz Ashish</strong>
-<br>
-Founder & Creator of GITIK
+© 2027 GITIK. All Rights Reserved.<br>
+Created with ❤️ by <strong>Razz Ashish</strong><br>
+<strong>Founder & Creator of GITIK</strong>
 </footer>
 
 <script>
-let currentTool='thumb';
+const editor=document.getElementById("editor");
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+let currentTool="thumbnail";
 let uploadedImage=null;
-const canvas=document.getElementById('design');
-const ctx=canvas.getContext('2d');
+let gifBlob=null;
 
 function openTool(tool){
- currentTool=tool;
- document.getElementById('studio').classList.remove('hidden');
- document.getElementById('studio').scrollIntoView({behavior:'smooth'});
- document.getElementById('editor').classList.remove('hidden');
- document.getElementById('gifEditor').classList.add('hidden');
- const names={
- thumb:'🎨 Thumbnail Maker',
- gif:'✨ Text to GIF Maker',
- sub:'🔔 Subscribe Animation Maker',
- news:'📰 News Graphics Maker',
- intro:'🎬 Channel Intro Design',
- outro:'🌟 Channel Outro Design'
- };
- document.getElementById('toolTitle').textContent=names[tool];
- if(tool==='gif'||tool==='sub'){
-  document.getElementById('editor').classList.add('hidden');
-  document.getElementById('gifEditor').classList.remove('hidden');
-  document.getElementById('gifText').value=tool==='sub'?'SUBSCRIBE':'YOUR TEXT';
-  document.getElementById('gifResult').innerHTML='';
-  document.getElementById('gifStatus').textContent='';
- }else{
-  const defaults={
-   thumb:'YOUR CHANNEL',
-   news:'BREAKING NEWS',
-   intro:'WELCOME TO MY CHANNEL',
-   outro:'THANKS FOR WATCHING'
-  };
-  document.getElementById('mainText').value=defaults[tool];
-  uploadedImage=null;
-  document.getElementById('bgImage').value='';
-  drawDesign();
- }
+currentTool=tool;
+editor.style.display="block";
+document.getElementById("imageControls").style.display="none";
+document.getElementById("gifControls").style.display="none";
+const titles={
+thumbnail:"Thumbnail Maker",
+textgif:"Text to GIF",
+subscribe:"Subscribe GIF Maker",
+news:"News Graphics",
+intro:"Intro Design",
+outro:"Outro Design"
+};
+document.getElementById("editorTitle").innerText=titles[tool];
+if(tool==="textgif"||tool==="subscribe"){
+document.getElementById("gifControls").style.display="block";
+document.getElementById("gifText").value=tool==="subscribe"?"LIKE 👍  SHARE 🔄  SUBSCRIBE 🔴":"WELCOME TO MY CHANNEL!";
+document.getElementById("status").innerText="Enter text and create your animation.";
+drawFrame(0);
+}else{
+document.getElementById("imageControls").style.display="block";
+if(tool==="news"){
+document.getElementById("heading").value="BREAKING NEWS";
+document.getElementById("subtitle").value="LATEST UPDATE";
+}else if(tool==="intro"){
+document.getElementById("heading").value="WELCOME TO MY CHANNEL";
+document.getElementById("subtitle").value="LET'S GET STARTED";
+}else if(tool==="outro"){
+document.getElementById("heading").value="THANKS FOR WATCHING";
+document.getElementById("subtitle").value="LIKE • SHARE • SUBSCRIBE";
+}else{
+document.getElementById("heading").value="YOUR AMAZING CHANNEL";
+document.getElementById("subtitle").value="LIKE • SHARE • SUBSCRIBE";
+}
+drawPoster();
+}
+editor.scrollIntoView({behavior:"smooth"});
 }
 
-function drawDesign(){
- ctx.clearRect(0,0,1280,720);
- const gradient=ctx.createLinearGradient(0,0,1280,720);
- gradient.addColorStop(0,'#15103b');
- gradient.addColorStop(1,'#075985');
- ctx.fillStyle=gradient;
- ctx.fillRect(0,0,1280,720);
- if(uploadedImage){
-  const ratio=Math.max(1280/uploadedImage.width,720/uploadedImage.height);
-  const w=uploadedImage.width*ratio,h=uploadedImage.height*ratio;
-  ctx.drawImage(uploadedImage,(1280-w)/2,(720-h)/2,w,h);
-  ctx.fillStyle='rgba(0,0,0,.48)';
-  ctx.fillRect(0,0,1280,720);
- }
- ctx.fillStyle=document.getElementById('textColor').value;
- ctx.textAlign='center';
- ctx.textBaseline='middle';
- ctx.shadowColor='#000';
- ctx.shadowBlur=20;
- let txt=document.getElementById('mainText').value||'YOUR CHANNEL';
- ctx.font='bold 85px Arial';
- let words=txt.split(' ');
- let lines=[],line='';
- words.forEach(word=>{
-  let test=line?line+' '+word:word;
-  if(ctx.measureText(test).width>1100&&line){lines.push(line);line=word}
-  else line=test;
- });
- if(line)lines.push(line);
- lines=lines.slice(0,3);
- lines.forEach((l,i)=>ctx.fillText(l,640,360+(i-(lines.length-1)/2)*110));
- ctx.shadowBlur=0;
- ctx.font='bold 25px Arial';
- ctx.fillText('GITIK CREATOR STUDIO',640,660);
-}
-
-document.getElementById('bgImage').addEventListener('change',e=>{
- const file=e.target.files[0];
- if(!file)return;
- const img=new Image();
- img.onload=()=>{uploadedImage=img;drawDesign()};
- img.src=URL.createObjectURL(file);
+document.getElementById("imageUpload").addEventListener("change",function(e){
+const file=e.target.files[0];
+if(!file)return;
+const img=new Image();
+img.onload=()=>{uploadedImage=img;drawPoster()};
+img.src=URL.createObjectURL(file);
 });
-document.getElementById('mainText').addEventListener('input',drawDesign);
-document.getElementById('textColor').addEventListener('input',drawDesign);
+
+function drawPoster(){
+ctx.fillStyle=document.getElementById("bgColor").value;
+ctx.fillRect(0,0,600,338);
+if(uploadedImage){
+ctx.drawImage(uploadedImage,0,0,600,338);
+ctx.fillStyle="rgba(0,0,0,.55)";
+ctx.fillRect(0,0,600,338);
+}
+ctx.textAlign="center";
+ctx.fillStyle=document.getElementById("textColor").value;
+ctx.font="bold 38px Arial";
+wrapText(document.getElementById("heading").value,300,145,550,46);
+ctx.font="bold 20px Arial";
+ctx.fillText(document.getElementById("subtitle").value,300,240,560);
+document.getElementById("status").innerText="Design ready! Download your PNG.";
+}
+
+function wrapText(text,x,y,maxWidth,lineHeight){
+const words=text.split(" ");
+let line="";
+for(let n=0;n<words.length;n++){
+const test=line+words[n]+" ";
+if(ctx.measureText(test).width>maxWidth&&n>0){
+ctx.fillText(line,x,y);
+line=words[n]+" ";
+y+=lineHeight;
+}else line=test;
+}
+ctx.fillText(line,x,y);
+}
 
 function downloadPNG(){
- drawDesign();
- const a=document.createElement('a');
- a.download='GITIK-Design.png';
- a.href=canvas.toDataURL('image/png');
- a.click();
+const a=document.createElement("a");
+a.download="GITIK-Design.png";
+a.href=canvas.toDataURL("image/png");
+a.click();
 }
 
-async function makeGIF(){
- const status=document.getElementById('gifStatus');
- const result=document.getElementById('gifResult');
- if(typeof GIF==='undefined'){
-  status.textContent='GIF library could not load. Please check your internet connection.';
-  return;
- }
- status.textContent='Creating your GIF... Please wait.';
- result.innerHTML='';
- const c=document.createElement('canvas');
- c.width=600;c.height=300;
- const x=c.getContext('2d');
- const gif=new GIF({
-  workers:2,
-  quality:10,
-  width:600,
-  height:300,
-  workerScript:'https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js'
- });
- const label=document.getElementById('gifText').value||'SUBSCRIBE';
- const color=document.getElementById('gifColor').value;
- for(let i=0;i<16;i++){
-  x.fillStyle='#11152c';
-  x.fillRect(0,0,600,300);
-  x.fillStyle=color;
-  x.textAlign='center';
-  x.textBaseline='middle';
-  x.font='bold 48px Arial';
-  const scale=1+0.06*Math.sin(i*Math.PI/8);
-  x.translate(300,150);
-  x.scale(scale,scale);
-  x.fillText(label.slice(0,20),0,0);
-  x.setTransform(1,0,0,1,0,0);
-  gif.addFrame(x,{copy:true,delay:100});
- }
- gif.on('finished',blob=>{
-  const url=URL.createObjectURL(blob);
-  const img=document.createElement('img');
-  img.src=url;
-  img.style.width='100%';
-  img.style.marginTop='15px';
-  result.appendChild(img);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='GITIK-Animation.gif';
-  a.textContent='Download GIF';
-  a.className='btn';
-  a.style.display='inline-block';
-  a.style.marginTop='15px';
-  result.appendChild(a);
-  status.textContent='Your GIF is ready!';
- });
- gif.on('progress',p=>{
-  status.textContent='Creating GIF: '+Math.round(p*100)+'%';
- });
- gif.render();
+function drawFrame(frame){
+ctx.fillStyle=document.getElementById("gifBg").value;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillStyle=document.getElementById("gifColor").value;
+ctx.font="bold 35px Arial";
+const text=document.getElementById("gifText").value;
+const y=169+Math.sin(frame/8*Math.PI*2)*18;
+ctx.fillText(text.slice(0,60),300,y,560);
 }
-drawDesign();
+
+function makeGIF(){
+if(typeof GIF==="undefined"){
+document.getElementById("status").innerText="GIF library could not load. Check your internet and reload.";
+return;
+}
+const btn=document.getElementById("gifButton");
+btn.disabled=true;
+document.getElementById("downloadGifButton").disabled=true;
+gifBlob=null;
+document.getElementById("status").innerText="Creating your GIF. Please wait...";
+const gif=new GIF({
+workers:2,
+quality:20,
+width:400,
+height:225,
+workerScript:"https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js"
+});
+const small=document.createElement("canvas");
+small.width=400;
+small.height=225;
+const sctx=small.getContext("2d");
+for(let i=0;i<8;i++){
+drawFrame(i);
+sctx.clearRect(0,0,400,225);
+sctx.drawImage(canvas,0,0,400,225);
+gif.addFrame(sctx,{copy:true,delay:120});
+}
+gif.on("finished",function(blob){
+gifBlob=blob;
+const url=URL.createObjectURL(blob);
+const img=new Image();
+img.onload=()=>{
+ctx.clearRect(0,0,600,338);
+ctx.drawImage(img,0,0,600,338);
+};
+img.src=url;
+document.getElementById("status").innerText="GIF ready! You can now download it.";
+document.getElementById("downloadGifButton").disabled=false;
+btn.disabled=false;
+});
+gif.on("abort",function(){
+document.getElementById("status").innerText="GIF creation stopped. Please try again.";
+btn.disabled=false;
+});
+try{gif.render()}catch(e){
+document.getElementById("status").innerText="GIF error: "+e.message;
+btn.disabled=false;
+}
+}
+
+function downloadGIF(){
+if(!gifBlob)return;
+const a=document.createElement("a");
+a.href=URL.createObjectURL(gifBlob);
+a.download="GITIK-Animation.gif";
+a.click();
+}
+drawPoster();
 </script>
 </body>
 </html>
